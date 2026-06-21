@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 冲击指数计算器 · 你的工作多久会被 AI 干掉</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>⚡ 你的工作，多久会被 AI 干掉？</h1>
+    <p class="sub">大模型每 1.5 天更新一次。输入你的职业，用一份 <b id="m-n">…</b> 个职业的学术数据集，<br>算出你的 <b>AI 冲击指数</b>——你在浪头，还是在岸上。</p>
+  </header>
+
+  <section class="search">
+    <input id="job" type="text" placeholder="输入职业，如 程序员 / 律师 / 大学老师 / 设计师" autocomplete="off">
+    <button id="go">算一算 →</button>
+  </section>
+  <div id="sug" class="sug"></div>
+  <div id="msg" class="msg"></div>
+
+  <section class="card result" id="result" style="display:none">
+    <div class="rtitle"><span id="r-icon"></span> <span id="r-zh"></span></div>
+    <div class="gauge">
+      <div class="gnum"><span id="r-pct">0</span><small>%</small></div>
+      <div class="glabel">AI 冲击指数</div>
+      <div class="gtrack"><div class="gfill" id="r-fill"></div></div>
+    </div>
+    <div class="tier" id="r-tier"></div>
+    <div class="rankline" id="r-rank"></div>
+    <div class="caveat">⚠️ 这是「<b>暴露度</b>」，不是死刑判决。指数高，也可能意味着——你是<b>最该学会用 AI 把自己效率翻十倍</b>的那批人。</div>
+    <div class="share">
+      <button id="copy" class="ghost">复制结果文案</button>
+      <span class="hint">截图发群，看看谁的工作最危 ⚡</span>
+    </div>
+  </section>
+
+  <section class="boards">
+    <div class="board">
+      <h3>🔴 AI 冲击高危榜</h3>
+      <ol id="danger"></ol>
+    </div>
+    <div class="board">
+      <h3>🛡️ AI 安全港榜</h3>
+      <ol id="safe"></ol>
+    </div>
+  </section>
+
+  <footer>
+    数据：学术开源数据集 <a href="https://github.com/AIOE-Data/AIOE" target="_blank">AIOE</a>（Language Modeling AIOE, Felten et al. 2021）·
+    零依赖开源 · <a href="https://github.com/wei011/ai-replace-calculator" target="_blank">GitHub</a>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
